@@ -237,24 +237,24 @@ function buildRunner(c: Costume): Runner {
 
   const suit = new THREE.MeshStandardMaterial({
     color: c.suit,
-    roughness: 0.62,
-    metalness: 0.06,
+    roughness: 0.82,
+    metalness: 0,
   });
-  const suitDark = new THREE.MeshStandardMaterial({ color: c.suitDark, roughness: 0.7 });
-  const shirt = new THREE.MeshStandardMaterial({ color: c.shirt, roughness: 0.6 });
-  const tieMat = new THREE.MeshStandardMaterial({ color: c.tie, roughness: 0.45 });
+  const suitDark = new THREE.MeshStandardMaterial({ color: c.suitDark, roughness: 0.85 });
+  const shirt = new THREE.MeshStandardMaterial({ color: c.shirt, roughness: 0.75 });
+  const tieMat = new THREE.MeshStandardMaterial({ color: c.tie, roughness: 0.55 });
   const glove = new THREE.MeshStandardMaterial({
     color: 0x1b1e24,
-    roughness: 0.35,
-    metalness: 0.75,
+    roughness: 0.5,
+    metalness: 0.55,
   });
-  const bone = new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.55 });
+  const bone = new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.7 });
   const socket = new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.5 });
   const accent = new THREE.MeshStandardMaterial({
     color: 0xd8262f,
     emissive: 0x8a0f14,
-    emissiveIntensity: 0.7,
-    roughness: 0.4,
+    emissiveIntensity: 0.35,
+    roughness: 0.55,
   });
   const shoeMat = new THREE.MeshStandardMaterial({
     color: c.shoe,
@@ -263,13 +263,13 @@ function buildRunner(c: Costume): Runner {
   });
 
   /* torso: tailored jacket */
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.235, 0.4, 8, 16), suit);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.235, 0.4, 12, 22), suit);
   torso.position.y = 1.0;
   torso.scale.set(1.12, 1, 0.78);
   torso.castShadow = true;
   body.add(torso);
 
-  const shoulders = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.5, 6, 12), suit);
+  const shoulders = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.5, 10, 18), suit);
   shoulders.rotation.z = Math.PI / 2;
   shoulders.position.y = 1.19;
   shoulders.scale.set(1, 1, 0.8);
@@ -297,7 +297,7 @@ function buildRunner(c: Costume): Runner {
   pocket.position.set(-0.16, 1.16, 0.2);
   body.add(pocket);
 
-  const hip = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.14, 6, 12), suit);
+  const hip = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.14, 10, 18), suit);
   hip.position.y = 0.74;
   hip.scale.set(1.15, 1, 0.8);
   hip.castShadow = true;
@@ -310,14 +310,13 @@ function buildRunner(c: Costume): Runner {
   skull.scale.set(1, 1.05, 0.98);
   skull.castShadow = true;
   head.add(skull);
-  const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.11, 0.19), bone);
-  jaw.position.set(0, -0.15, 0.045);
+  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 14), bone);
+  jaw.scale.set(1.5, 0.62, 1.05);
+  jaw.position.set(0, -0.15, 0.03);
   head.add(jaw);
-  for (let i = 0; i < 5; i++) {
-    const t = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.05, 0.02), socket);
-    t.position.set(-0.07 + i * 0.035, -0.11, 0.14);
-    head.add(t);
-  }
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.018, 0.02), socket);
+  mouth.position.set(0, -0.115, 0.145);
+  head.add(mouth);
   for (const s of [-1, 1]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 12), socket);
     eye.position.set(s * 0.075, 0.01, 0.145);
@@ -343,7 +342,7 @@ function buildRunner(c: Costume): Runner {
   body.add(neck);
 
   const mkLimb = (mat: THREE.Material, r: number, len: number) => {
-    const g = new THREE.CapsuleGeometry(r, len, 6, 12);
+    const g = new THREE.CapsuleGeometry(r, len, 10, 18);
     g.translate(0, -len / 2 - r, 0);
     const m = new THREE.Mesh(g, mat);
     m.castShadow = true;
