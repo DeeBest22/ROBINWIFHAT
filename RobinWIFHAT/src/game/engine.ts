@@ -200,11 +200,12 @@ export function buildBeanie(color = 0xa9712f, scale = 1): THREE.Group {
   const g = new THREE.Group();
   const knit = new THREE.MeshStandardMaterial({
     color,
-    roughness: 0.92,
-    metalness: 0.02,
+    roughness: 0.18,
+    metalness: 0.85,
+    flatShading: true,
   });
   const dome = new THREE.Mesh(
-    new THREE.SphereGeometry(0.215, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62),
+    new THREE.SphereGeometry(0.215, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.62),
     knit,
   );
   dome.castShadow = true;
